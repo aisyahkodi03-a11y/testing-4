@@ -122,7 +122,7 @@ html{background:#1d2b24}body{width:100%;max-width:none;margin:0;box-shadow:none;
 @media print{.qfx{display:none}}
 
 /* Front cover: shrink the picture on short screens so Start Reading is never cut off */
-.cv2 .scene{flex:0 0 auto;min-height:0;height:auto;max-height:none;overflow:visible}
+.cv2 .scene{flex:0 0 auto;min-height:0;height:auto;max-height:none;overflow:hidden}
 .cv2 .cvtxt,.cv2 .startbtn{flex:none}
 .cvp .in{overflow-y:auto}
 @media(max-height:760px){.cv2 h1{font-size:1.35em}.cv2 .startbtn{font-size:1.05em;padding:.5em 1.8em;margin-bottom:.3rem}}
@@ -266,10 +266,10 @@ html{background:#1d2b24}body{width:100%;max-width:none;margin:0;box-shadow:none;
   .nav{width:2rem}
 }
 
-/* === Baiki atas fail latest: bukit hijau cover depan jangan terkerat === */
+/* === Baiki betul atas fail latest: bukit hijau terkerat - besarkan lukisan, sorok garisan rata === */
 .cv2{overflow:hidden}
-.cv2 .scene{overflow:visible;max-height:none}
-.cv2 .scene svg{display:block;width:100%;height:auto;max-height:none;overflow:visible}
+.cv2 .scene{overflow:hidden;max-height:none}
+.cv2 .scene svg{display:block;width:100%;height:auto;max-height:none;transform:scale(1.18);transform-origin:top center}
 .cv2 .cvtxt{position:relative;z-index:2}
 @media(max-height:760px){.cv2 .scene{max-width:380px}}
 @media(max-height:620px){.cv2 .scene{max-width:320px}}
@@ -330,3 +330,8 @@ html{background:#1d2b24}body{width:100%;max-width:none;margin:0;box-shadow:none;
 h1 .t1,h1 .t2{display:block}h1 .t2{font-size:.6em;margin-top:.3em;line-height:1.35;color:#f6e7b4}
 /* very small phones: keep Start Reading on screen */
 @media(max-height:620px){.cv2 .scene{max-width:220px}.cv2 h1{font-size:1em}.cv2{gap:.15rem}.cv2 .startbtn{margin-bottom:0}}
+/* Pembetulan bukit cover: lukisan dibenarkan melebar sampai ke tepi cover */
+.cv2 .scene{overflow:visible}
+/* Cover depan dan belakang penuh selebar skrin */
+.cvp .in{max-width:none}
+.cv4 .scene{overflow:visible}

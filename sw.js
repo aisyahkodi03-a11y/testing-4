@@ -1,5 +1,5 @@
 // Service worker: cache the app shell for offline use; fonts are cached on first use.
-const CACHE = 'prayer-travel-v75';
+const CACHE = 'prayer-travel-v80';
 const SHELL = ['./', 'index.html', 'style.css', 'script.js', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
